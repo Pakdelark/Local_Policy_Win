@@ -1,3 +1,6 @@
+# создание исключения выполнения скриптов на время процесса PS
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+
 $backupRoot = "C:\LGPO_30\Backup"
 $lgpoExe    = "C:\LGPO_30\LGPO.exe"
 
@@ -10,7 +13,7 @@ $latestBackup = Get-ChildItem -Path $backupRoot -Directory |
                 Sort-Object CreationTime -Descending | 
                 Select-Object -First 1
 
-$auditCsv = Join-Path $latestBackup.FullName "DomainSysvol\GPO\Machine\microsoft\windows nt\Audit\audit.csv"
+$auditCsv = Join-Prath $latestBackup.FullName "DomainSysvol\GPO\Machine\microsoft\windows nt\Audit\audit.csv"
 
 if (Test-Path $auditCsv) {
     # 3. Читаем выгруженный файл в системной кодировке (Windows-1251)
