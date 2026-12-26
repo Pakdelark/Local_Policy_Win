@@ -37,7 +37,7 @@ if (Test-Path $auditCsv) {
 
     # 4. Перезаписываем audit.csv внутри бэкапа в чистом ASCII (без BOM и кириллицы)
     [System.IO.File]::WriteAllLines($auditCsv, $result, [System.Text.Encoding]::ASCII)
-    Write-Host "Готово! Исправленный бэкап находится в: $($latestBackup.FullName)" -ForegroundColor Green
+    Write-Host "Done! The corrected backup is in: $($latestBackup.FullName)" -ForegroundColor Green
 } else {
-    Write-Warning "Файл audit.csv не найден в созданном бэкапе."
+    Write-Warning "file audit.csv not found inside backup created."
 }

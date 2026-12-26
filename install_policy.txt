@@ -1,3 +1,0 @@
-cp C:\LGPO_30\Config\Xfile1.admx C:\Windows\PolicyDefinitions
-cp C:\LGPO_30\Config\Xfile2.adml C:\Windows\PolicyDefinitions\en-US
-#C:\LGPO_30\LGPO.exe /g 'C:\LGPO_30\Backup\{0D1F4B6_name_policy}\' /v
